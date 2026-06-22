@@ -7,6 +7,8 @@ import ContactPage from "./pages/Contact";
 import ProjectPage from "./pages/Projects";
 import { useLayoutEffect } from "react";
 
+import "./styles/styles.css"; // Import stylesheet
+
 const Wrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const location = useLocation();
   useLayoutEffect(() => {
@@ -19,7 +21,7 @@ function App() {
   return (
     <>
       <BrowserRouter>
-        <Wrapper>
+        <Wrapper >
           <Navbar />
           <Routes>
             <Route path="/" element={<HomePage />} />

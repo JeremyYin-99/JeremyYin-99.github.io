@@ -1,11 +1,13 @@
-import React from "react";
-import "./styles.css"; // Import stylesheet
+import React, { useState } from "react";
+import '../styles/styles.css'; // Import stylesheet
+import PaperDetailModal from "../components/PaperDetailModal";
 import anomaly from "../assets/Anomaly-detection.pdf";
 import openSource from "../assets/Open-source.pdf";
 import { CardBanner } from "../utils/Functions";
 import { PublicationFormat } from "../utils/Functions";
 
 const RandPPage: React.FC = () => {
+  const [selectedPaper, setSelectedPaper] = useState<null | any>(null);
   return (
     <div className="page-content">
       <div className="Spacer"></div>
@@ -61,25 +63,37 @@ const RandPPage: React.FC = () => {
       </div>
       <div className="Spacer"></div>
       <h2>Publications</h2>
-      <ul>
-        {PublicationFormat(
-          `Anomaly identification algorithms for indirect structural health monitoring using a laboratory-scale railroad track system.`,
-          `Presently, railroad monitoring strategies focus on preventative maintenance by detecting wheel anomalies using wayside detection methods (e.g., wheel-impact load detection), and direct detection of track anomalies using onboard systems (e.g., track geometry vehicles). Both approaches are periodic, manual, and do not support real-time track damage detection. Recent research has focused on detecting damage from acceleration signals obtained onboard moving vehicles and identifying anomalies from derived structural dynamic properties. Though promising due to inherent scalability and cost efficiency, its main goal is to detect damage on the supporting infrastructure and has never before been tested for detecting rail crack damage. Among other reasons, a robust anomaly detection algorithm is missing to allow the industry to embrace an automated and more cost-effective monitoring technique. In this work, we leverage a lab-scale track and moving vehicle actuation system that is scaled with the assistance of industry experts, and comprises a vehicle instrumented with two onboard vertical accelerometers. Cracked rails are simulated by introducing discontinuities (longitudinally and transversely). Several types of feature extraction and dimensionality reduction techniques are employed to evaluate their ability to separate damaged and undamaged records. Inspired from previous work, this work tests the ability of existing data-driven damage detection algorithms to detect local damage by using a novel super modular, precise, and realistically scaled down version of a train-track system. The results of the damage sensitivity show that principal component analysis has the highest balanced combination of recall and true negative rate, compared to other techniques.`,
-          `Montero, G.,`,
-          `Flanigan, K. A., Bergés, M., & Brooks, J. D. (2023). Anomaly identification algorithms for indirect structural health monitoring using a laboratory-scale railroad track system. Health Monitoring of Structural and Biological Systems XVII. https://doi.org/10.1117/12.2658463`,
-          `https://doi.org/10.1117/12.2658463`,
-          anomaly
-        )}
-        <div className="Spacer"></div>
-        {PublicationFormat(
-          `Open-source hardware and software for a laboratory-scale track and moving vehicle actuation system used for indirect broken rail detection.`,
-          `There is an urgent need to better understand vehicle-rail interaction dynamics to pave the way for more consistent and automated rail crack detection methodologies, as opposed to relying on periodic and manual detection via track circuits or dedicated track geometry cars. Designing an open-source hardware framework for a lab-scale rail testbed would open the doors to further data collection and analysis needed to understand the dynamic response of cracked rails. We present a framework and the corresponding open-source hardware and software (published to GitHub) for developing a laboratory-scale motorized railroad testbed, with a vehicle that is modularly tuned to the dynamics of an in-service rail car.`,
-          ``,
-          `Montero, G., Flanigan, K. A., Bergés, M., & Brooks, J. D. (2023). Open-source hardware and software for a laboratory-scale track and moving vehicle actuation system used for indirect broken rail detection. Sensors and Smart Structures Technologies for Civil, Mechanical, and Aerospace Systems 2023. https://doi.org/10.1117/12.2658438`,
-          `https://doi.org/10.1117/12.2658438`,
-          openSource
-        )}
-      </ul>
+      <div className="container">
+        <div className="research-grid">
+          <article className="paper-card" role="article">
+            <img src={anomaly} alt="Anomaly paper PDF" className="paper-card__thumb" />
+            <div className="paper-card__content">
+              <div className="paper-card__title">Anomaly identification algorithms for indirect structural health monitoring using a laboratory-scale railroad track system.</div>
+              <div className="paper-card__authors">Montero, G., Flanigan, K. A., Bergés, M., & Brooks, J. D. (2023)</div>
+              <div className="paper-card__abstract">Presently, railroad monitoring strategies focus on preventative maintenance by detecting wheel anomalies and direct detection of track anomalies using onboard systems. This work leverages a lab-scale track and instrumented vehicle to evaluate several feature-extraction and dimensionality reduction techniques, finding PCA most effective.</div>
+              <div className="paper-card__actions">
+                <button className="btn btn-primary" onClick={() => setSelectedPaper({ title: 'Anomaly identification algorithms for indirect structural health monitoring using a laboratory-scale railroad track system.', abstract: 'Presently, railroad monitoring strategies focus on preventative maintenance by detecting wheel anomalies and direct detection of track anomalies using onboard systems. This work leverages a lab-scale track and instrumented vehicle to evaluate several feature-extraction and dimensionality reduction techniques, finding PCA most effective.', authors: 'Montero, G., Flanigan, K. A., Bergés, M., & Brooks, J. D.', year: 2023, doi: 'https://doi.org/10.1117/12.2658463', pdf: anomaly, figures: [] })}>View</button>
+                <a className="btn btn-ghost" href="https://doi.org/10.1117/12.2658463" target="_blank" rel="noreferrer">DOI</a>
+              </div>
+            </div>
+          </article>
+
+          <article className="paper-card" role="article">
+            <img src={openSource} alt="Open-source paper PDF" className="paper-card__thumb" />
+            <div className="paper-card__content">
+              <div className="paper-card__title">Open-source hardware and software for a laboratory-scale track and moving vehicle actuation system used for indirect broken rail detection.</div>
+              <div className="paper-card__authors">Montero, G., Flanigan, K. A., Bergés, M., & Brooks, J. D. (2023)</div>
+              <div className="paper-card__abstract">An open-source hardware framework for a lab-scale rail testbed to enable data collection and analysis for rail crack detection; includes modular motorized vehicle and software stack.</div>
+              <div className="paper-card__actions">
+                <button className="btn btn-primary" onClick={() => setSelectedPaper({ title: 'Open-source hardware and software for a laboratory-scale track and moving vehicle actuation system used for indirect broken rail detection.', abstract: 'An open-source hardware framework for a lab-scale rail testbed to enable data collection and analysis for rail crack detection; includes modular motorized vehicle and software stack.', authors: 'Montero, G., Flanigan, K. A., Bergés, M., & Brooks, J. D.', year: 2023, doi: 'https://doi.org/10.1117/12.2658438', pdf: openSource, figures: [] })}>View</button>
+                <a className="btn btn-ghost" href="https://doi.org/10.1117/12.2658438" target="_blank" rel="noreferrer">DOI</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <PaperDetailModal paper={selectedPaper} onClose={() => setSelectedPaper(null)} />
     </div>
   );
 };

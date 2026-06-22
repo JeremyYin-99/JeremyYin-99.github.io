@@ -1,5 +1,5 @@
 import React from "react";
-import "./styles.css"; // Import stylesheet
+import '../../styles/styles_old.css'; // Import stylesheet
 
 const SkillsSection: React.FC = () => {
   return (

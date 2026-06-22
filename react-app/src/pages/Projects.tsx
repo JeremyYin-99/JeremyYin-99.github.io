@@ -1,5 +1,5 @@
 import React from "react";
-import "./styles.css"; // Import stylesheet
+import '../styles/styles.css'; // Import stylesheet
 
 function ProjectCard(
   projectTitle: string,
