@@ -1,4 +1,3 @@
-/* General */
 :root {
   --main-bg-color: black;
   --main-txt-color: whitesmoke;
@@ -111,6 +110,7 @@ img {
   margin-right: auto;
   margin-top: 75px;
   width: 90vw;
+  max-width: 1400px;
 }
 
 @keyframes fadeIn {
@@ -118,7 +118,6 @@ img {
   100% { opacity: 1; }
 }
 
-/* Home page */
 .home-page {
   display: flex;
   flex-wrap: wrap;
@@ -139,18 +138,17 @@ img {
   max-width: 100%;
 }
 
-/* Navbar.css */
 .Nav-Container{
   width: 100%;
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
+  top: 25px;
 }
 
 .navbar {
-    position: fixed;
-    top: 25px;
     width: fit-content;
     padding: 10px 40px;
     z-index: 1000;
@@ -181,7 +179,6 @@ img {
     color: var(--main-txt-hover-color);
   }
 
-/* Research and Publication page */
 .CardHolder {
   display: flex;
   flex-wrap: wrap;
@@ -239,11 +236,9 @@ img {
 }
 
 .CardText {
-  /* height: 100%; */
   padding: 10px;
   visibility: hidden;
 }
-/* Contact Bar */
 .Contact-Title {
   justify-self: left;
 }
@@ -257,7 +252,6 @@ img {
   margin: 0 auto;
 }
 
-/* Education */
 
 .Education-Banner {
   display: flex;
@@ -342,7 +336,6 @@ img {
   border-radius: 10px;
 }
 
-/* Skills */
 .Skills-Banner {
   display: flex;
   flex-wrap: wrap;
@@ -375,12 +368,10 @@ img {
   
 }
 
-/* Teaching */
 .no-bottom-margin {
   margin: 0;
 }
 
-/* Icons */
 .material-symbols-outlined {
   color: whitesmoke;
   margin-right: 10px;

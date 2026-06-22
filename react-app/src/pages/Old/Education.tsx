@@ -1,5 +1,5 @@
 import React from "react";
-import "./styles.css";
+import '../../styles/styles_old.css'; // Import stylesheet
 import CMU_Logo from "../assets/CMU_Logo.png";
 import UIUC_Logo from "../assets/UIUC_Logo.png";
 

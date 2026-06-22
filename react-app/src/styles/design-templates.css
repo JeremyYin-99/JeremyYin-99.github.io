@@ -1,0 +1,86 @@
+/* Design tokens and layout utilities for Research page */
+:root{
+  /* Spacing */
+  --space-1: 6px;
+  --space-2: 12px;
+  --space-3: 20px;
+  --space-4: 32px;
+
+  /* Type scale */
+  --font-sans: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  --type-hero: 2.25rem;
+  --type-h1: 1.5rem;
+  --type-h2: 1.125rem;
+  --type-body: 1rem;
+
+  /* Colors */
+  --bg-surface: #ffffff;
+  --bg-muted: #f5f7fb;
+  --text-primary: #0f1724;
+  --text-muted: #64748b;
+  --accent: #4f46e5; /* indigo-600 */
+  --card-shadow: 0 6px 24px rgba(15,23,36,0.08);
+  --radius: 12px;
+}
+
+/* Container: keeps content centered and readable */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-3);
+  padding-right: var(--space-3);
+}
+
+/* Research hero: small summary block */
+.research-hero {
+  background: linear-gradient(180deg, rgba(79,70,229,0.06), transparent);
+  padding: var(--space-4) 0;
+  border-radius: 10px;
+  margin-bottom: var(--space-4);
+}
+.research-hero__title { font-family: var(--font-sans); font-size: var(--type-hero); color: var(--text-primary); margin-bottom: var(--space-2); }
+.research-hero__meta { color: var(--text-muted); font-size: 0.95rem; }
+
+/* Grid for papers */
+.research-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+@media (max-width: 820px) { .research-grid { grid-template-columns: 1fr; } }
+
+/* Paper card */
+.paper-card {
+  background: var(--bg-surface);
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.paper-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(15,23,36,0.12); }
+.paper-card__thumb { width: 120px; height: 84px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+.paper-card__content { flex: 1; }
+.paper-card__title { font-size: var(--type-h2); color: var(--text-primary); margin-bottom: 6px; }
+.paper-card__authors { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 8px; }
+.paper-card__abstract { color: var(--text-muted); font-size: 0.95rem; line-height: 1.4; max-height: 4.2rem; overflow: hidden; }
+.paper-card__actions { margin-top: var(--space-2); display: flex; gap: var(--space-2); }
+
+/* Buttons */
+.btn { padding: 8px 12px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; }
+.btn-primary { background: var(--accent); color: white; }
+.btn-ghost { background: transparent; color: var(--accent); border: 1px solid rgba(79,70,229,0.12); }
+
+/* Modal helpers */
+.modal__figures { display: flex; gap: var(--space-2); overflow-x: auto; padding-top: var(--space-2); }
+.modal__figure { max-height: 240px; border-radius: 8px; box-shadow: var(--card-shadow); }
+
+/* Utility */
+.stack { display: flex; flex-direction: column; gap: var(--space-2); }
+.visually-hidden { position: absolute !important; height: 1px; width: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
+
+/* Spacing helpers (small set) */
+.mt-1 { margin-top: var(--space-1); }
+.mt-2 { margin-top: var(--space-2); }
+.mt-3 { margin-top: var(--space-3); }
+.mb-3 { margin-bottom: var(--space-3); }
